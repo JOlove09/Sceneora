@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Sparkles } from "lucide-react";
+export default function Empty({title="Nothing here yet",message="Start exploring to fill this space.",href="/discover",action="Explore titles"}:{title?:string;message?:string;href?:string;action?:string}){return <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-[#19191F] p-12 text-center"><Sparkles className="mx-auto mb-5 text-[#D9B98C]" size={30}/><h2 className="font-display text-3xl">{title}</h2><p className="mt-3 text-[#A6A5AF]">{message}</p><Link href={href} className="mt-7 inline-flex rounded-xl bg-[#C4545A] px-6 py-3 font-semibold text-white hover:bg-[#D7656B]">{action}</Link></div>}

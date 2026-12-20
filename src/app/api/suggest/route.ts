@@ -1,0 +1,3 @@
+import { searchCatalog } from "@/lib/tmdb";
+import { displayTitle } from "@/lib/media";
+export async function GET(request:Request){const query=new URL(request.url).searchParams.get("q")?.trim().slice(0,80)||"";if(query.length<2)return Response.json({results:[]});try{const result=await searchCatalog(query,1,"multi");return Response.json({results:result.results.filter(i=>i.media_type==="movie"||i.media_type==="tv").slice(0,6).map(i=>({id:i.id,type:i.media_type,title:displayTitle(i),poster_path:"poster_path" in i?i.poster_path:null}))},{headers:{"Cache-Control":"public, max-age=60"}})}catch{return Response.json({results:[]});}}

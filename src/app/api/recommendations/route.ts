@@ -1,0 +1,2 @@
+import { getRecommendations } from "@/lib/tmdb";
+export async function GET(request:Request){const u=new URL(request.url);const type=u.searchParams.get("type"),id=Number(u.searchParams.get("id"));if((type!=="movie"&&type!=="tv")||!Number.isSafeInteger(id)||id<1)return Response.json({error:"Invalid title"},{status:400});try{const items=await getRecommendations(type,id);return Response.json({items:items.slice(0,12)},{headers:{"Cache-Control":"public, max-age=600"}});}catch{return Response.json({items:[]});}}

@@ -1,0 +1,3 @@
+import Link from "next/link";
+import AppShell from "@/components/layout/AppShell";
+export default function NotFound(){return <AppShell><main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 text-center"><p className="text-xs tracking-[0.3em] text-[#C4545A]">404 · SCENE NOT FOUND</p><h1 className="mt-5 font-display text-5xl">This story isn&apos;t here.</h1><p className="mt-5 text-[#A6A5AF]">The title may have moved, or this page doesn&apos;t exist.</p><Link href="/discover" className="mt-8 rounded-xl bg-[#C4545A] px-6 py-3 font-semibold">Keep discovering</Link></main></AppShell>}
